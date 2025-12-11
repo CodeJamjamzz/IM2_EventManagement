@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attend Event</title>
+</head>
+<body>
+
+<h1>Attend Event</h1>
+<h2>Choose an event to attend:</h2>
+
+<ul>
+    {{ msg }}
+    {% for event in events %}
+        <li>
+            <a href="{% url 'CreateEvent:AttendEvent' event.eventID %}">
+                {{ event.eventTitle }} — {{ event.dateOfEvent }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
